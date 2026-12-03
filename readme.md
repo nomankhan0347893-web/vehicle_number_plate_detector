@@ -63,26 +63,13 @@ vehicle_number_plate_detector/
 │   ├── detection_utils.py             Cascade detection and cropping
 │   ├── ocr_utils.py                   Plate preprocessing and EasyOCR call
 │   └── haarcascade_russian_plate_number.xml
-├── models/                            See note below
 ├── requirements.txt
 ├── runtime.txt
+├── .gitignore
 └── readme.md
 ```
 
-The live application in `app1.py` reads only `utils/detection_utils.py`, `utils/ocr_utils.py` and the bundled cascade. The files under `models/` and the modules `utils/train.py`, `utils/preprocessing.py`, `utils/predict.py` and `train_model.py` belong to a different project and are not used here. That is explained in the next section.
-
-## Known issue: unused files from another project
-
-Several files in this repository were copied from a currency note classification project and were never adapted:
-
-- `models/model.keras` is a 101 MB Keras image classifier
-- `models/class_names.json` lists `["Afghani", "PKR"]`, which are currency labels
-- `models/history.json` is that model's training history
-- `train_model.py`, `utils/train.py`, `utils/preprocessing.py` and `utils/predict.py` are the corresponding training and inference modules
-
-None of them are referenced by `app1.py`. Running `python train_model.py` as shipped would fail on this machine, because its `dataset_path` points at `E:\desktop data\mentorship program devsil\Currency_Note_Recongnition\dataset`.
-
-They should be deleted. Until they are, they inflate the repository size and mislead anyone reading the source.
+Only `app1.py`, the two modules under `utils/` and the bundled cascade are used at runtime. There is no training code in this repository: the cascade ships pre-trained, and the detection stage is applied as-is rather than fitted here.
 
 ## Configuration
 
@@ -97,6 +84,8 @@ The bundled cascade was trained on Russian plates. It generalises reasonably to 
 The cleanup step assumes digits should become letters. That suits alphabetic plates but will corrupt a plate whose genuine characters include a zero.
 
 Only still images are accepted. Upload is restricted to JPG, JPEG and PNG.
+
+Plate crops are written to `cropped_outputs/` on the server for every detection. On Streamlit Community Cloud that directory is ephemeral and per-session, so files do not accumulate, but on a long-running local deployment it should be cleaned periodically.
 
 ## Author
 
