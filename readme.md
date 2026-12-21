@@ -4,7 +4,7 @@ Finds candidate number plates in a vehicle photo and reads their text. The inter
 
 ## Live Demo
 
-No public demo was verified. Use the local steps below.
+[Open the demo listed on the portfolio](https://vehiclenumberplatedetector.streamlit.app/).
 
 ## Tech Stack
 
